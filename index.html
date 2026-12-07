@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratório de Digitação</title>
+<meta name="claude:search" content="Laboratório de digitação com dez jogos e práticas para quem está começando no computador: treino de teclas por fileira, espaço, Backspace, Enter, acentos, maiúsculas, símbolos, chuva de palavras, corrida de um minuto e ditado falado. Mostra um teclado brasileiro ABNT2 com a tecla e o dedo certos, conta acertos e guarda o recorde de cada jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#164194">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Laboratório de Digitação do SENAI-DF: jogos para treinar teclado, espaço, Backspace, Enter, acentos, maiúsculas e símbolos.">
+<style>
+/* VOICE: sala de aula animada, sem infantilizar; instruções curtas e diretas
+   IDEA: fliperama de digitação no padrão dos sites de atividades do SENAI-DF
+   PICTURE: o próprio jogo, grande, com o teclado ABNT2 aceso embaixo
+   COLOUR and TYPE: azul SENAI, faixa diagonal ciano, laranja de destaque, Inter
+   LAYOUT: faixa de topo com o menu de jogos; área de jogo em uma coluna */
+:root{color-scheme:light dark;--bg:light-dark(#F3F6FB,#0E1730);--card:light-dark(#FFFFFF,#16234A);--ink:light-dark(#14213D,#EAF0FA);--soft:light-dark(#4A5568,#B7C4DE);--azul:#164194;--azul2:#2549A5;--ciano:#008BD2;--lar:#E84910;--claro:#008BD2;--ok:light-dark(#1F7A3A,#6BD68E);--err:light-dark(#C0261A,#FF8A7A);--line:light-dark(#D5DCE6,#2C3B66);--key:light-dark(#FBFCFE,#1D2C58)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 16px;font-weight:800}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.barra{background:var(--azul2);color:#fff;position:relative;overflow:hidden}
+header.barra::before{content:"";position:absolute;left:0;top:0;bottom:0;width:260px;background:var(--claro);clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+header.barra .wrap{position:relative;display:flex;align-items:center;gap:24px;height:68px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.barra .brand{color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+header.barra nav{margin-left:auto;display:flex;gap:22px}
+header.barra nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;opacity:.92}
+header.barra nav a:hover{opacity:1;text-decoration:underline}
+header.barra img{height:30px}
+.top{background:var(--azul2);color:#F6F8FB;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-80px;top:0;bottom:0;width:40%;background:var(--claro);clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+.top::before{content:"";position:absolute;right:-80px;top:0;bottom:0;width:40%;background:#fff;clip-path:polygon(27% 0,28.4% 0,1.4% 100%,0 100%);z-index:2}
+.top .wrap{position:relative;z-index:3;padding-top:34px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB08F}
+.top h1{margin:8px 0 6px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.top p{margin:0 0 14px;color:#DDE6F6;max-width:560px;font-size:18px}
+.menu{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px}
+.menu a{flex:none;color:#F6F8FB;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.menu a.on{background:var(--lar);border-color:var(--lar)}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--soft);font-size:14px}
+footer .pills{display:flex;gap:6px;margin-bottom:10px}footer .pills i{display:block;width:34px;height:6px;border-radius:3px}
+@media (max-width:860px){.top::after,.top::before{display:none}header.barra nav{display:none}}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 50px}
+</style>
+<header class="barra"><div class="wrap"><a class="brand" href="#inicio">Informática Básica</a>
+<nav aria-label="Principal"><a href="#inicio">Jogos</a><a href="#materiais">Materiais</a></nav>
+<img src="assets/senai-branco.png" alt="SENAI"></div></header>
+<section class="top"><div class="wrap">
+  <div class="kicker">SENAI-DF · Informática Básica · Aprendizagem</div>
+  <h1>Laboratório de Digitação</h1>
+  <div class="flut" id="flut"></div>
+  <p>Escolha um jogo. Primeiro certo, depois rápido.</p>
+  <div class="hud"><span class="nivel" id="nivel">Nível 1</span><span class="xpbar"><i id="xpb"></i></span><span class="xptxt" id="xpt">0 XP</span><button class="mudo" id="mudo">🔊 Som ligado</button></div>
+  <nav class="menu" id="menu"></nav>
+</div></section>
+
+<style>
+.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);display:block}
+.tile b{font-size:20px;display:block}.tile span{color:var(--soft)}.tile i{font-style:normal;color:var(--lar);font-weight:800;font-size:14px}
+.game{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px)}
+.game h2{margin:0 0 4px;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.game .how{color:var(--soft);margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.stat{background:var(--bg);border-radius:12px;padding:6px 14px;font-weight:800}
+.stat em{font-style:normal;color:var(--lar)}
+.alvo{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:.02em;background:var(--bg);border-radius:16px;padding:18px 22px;margin:0 0 14px;word-break:break-word}
+.alvo .c{color:var(--ok)}.alvo .x{color:var(--err);text-decoration:underline}.alvo .n{border-bottom:4px solid var(--lar)}
+.entrada{width:100%;font-size:26px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--key)}
+textarea.entrada{font-size:22px;min-height:220px;line-height:1.5}
+.msg{min-height:30px;font-weight:800;margin-top:10px}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-p{background:var(--lar);border-color:var(--lar);color:#fff}
+.dica{color:var(--soft);font-size:15px;margin-top:8px}
+.big{font-size:clamp(64px,12vw,120px);font-weight:900;text-align:center;line-height:1;margin:6px 0 12px}
+</style>
+<style>
+/* camada de game: contagem, partículas, combos, vitória, XP */
+.top{position:relative;overflow:hidden}
+.top .wrap>*:not(.flut){position:relative;z-index:1}
+.flut{position:absolute;inset:0;z-index:0;pointer-events:none}
+.flut span{position:absolute;bottom:-60px;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);color:rgba(255,255,255,.35);font-weight:900;display:flex;align-items:center;justify-content:center;animation:sobe linear infinite}
+@keyframes sobe{to{transform:translateY(-420px) rotate(25deg)}}
+.hud{display:flex;align-items:center;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
+.nivel{font-weight:900;background:#FFB37A;color:#14213D;border-radius:10px;padding:4px 12px}
+.xpbar{width:min(260px,50vw);height:14px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#FFB37A,#E84910);width:0;transition:width .5s}
+.hud .xptxt{font-size:14px;color:#C9D6EE}
+.mudo{min-height:36px;padding:4px 12px;background:#2549A5;border-color:#3B63C4;color:#F6F8FB}
+.tile{transition:transform .15s,box-shadow .15s}.tile:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 10px 0 var(--line)}
+.tile .st{color:#F4B731;font-size:20px;letter-spacing:2px}
+.cd{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(14,23,48,.72);pointer-events:none}
+.cd b{font-size:clamp(90px,20vw,200px);font-weight:900;color:#FFB37A;text-shadow:0 8px 0 #9b2f08;animation:zoom .6s ease-out both}
+@keyframes zoom{from{transform:scale(2.4);opacity:0}60%{transform:scale(.9);opacity:1}to{transform:scale(1)}}
+.pt{position:fixed;z-index:60;width:12px;height:12px;border-radius:3px;pointer-events:none;animation:voa .75s ease-out forwards}
+@keyframes voa{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.pop{position:fixed;z-index:61;font-weight:900;font-size:28px;color:var(--lar);pointer-events:none;text-shadow:0 3px 0 rgba(0,0,0,.15);animation:flutua 1s ease-out forwards}
+.pop.combo{color:#F4B731;font-size:36px}
+@keyframes flutua{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,-10px) scale(1.15);opacity:1}to{transform:translate(-50%,-70px) scale(1);opacity:0}}
+.treme{animation:treme .35s}
+@keyframes treme{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.brilha{animation:brilha .5s}
+@keyframes brilha{50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(31,122,58,.25)}}
+.vit{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(14,23,48,.78);padding:16px}
+.vit .box{background:var(--card);border-radius:24px;padding:28px 32px;text-align:center;max-width:460px;width:100%;animation:zoom .5s both;border:4px solid var(--lar)}
+.vit h3{margin:0;font-size:34px;line-height:1.1}
+.vit .stars{font-size:64px;letter-spacing:6px;margin:10px 0}
+.vit .stars span{display:inline-block;color:var(--line);animation:zoom .5s both}
+.vit .stars span.on{color:#F4B731}
+.vit p{color:var(--soft);margin:6px 0 16px}
+.conf{position:fixed;top:-20px;z-index:71;width:10px;height:16px;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+.gota{transition:transform .1s}.gota.alvo2{transform:scale(1.12)}
+</style>
+<main id="app"></main>
+<style>
+.mat{max-width:1120px;margin:0 auto;padding:10px 24px 40px}
+.mat h2{font-size:30px;color:var(--azul);margin:6px 0 10px;letter-spacing:-.01em}
+:root[data-theme=dark] .mat h2{color:#8CB4FF}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:18px}
+.doc{display:flex;flex-direction:column;border:1px solid var(--line);border-top:6px solid var(--c);padding:22px;text-decoration:none;color:var(--ink);background:var(--card);transition:transform .15s}
+.doc:hover{transform:translateY(-3px)}
+.doc b{font-size:20px;color:var(--ink)}.doc span{color:var(--soft);margin:6px 0 14px}.doc em{font-style:normal;font-weight:700;color:var(--lar);margin-top:auto;font-size:14px}
+</style>
+<section class="mat" id="materiais"><div class="kicker" style="color:var(--lar)">Para imprimir</div><h2>Materiais de apoio</h2>
+<p class="how" style="color:var(--soft);max-width:720px">Folhas para deixar do lado do computador e um guia com o mapa da tela do Windows e o passo a passo das tarefas do dia a dia.</p>
+<div class="mats">
+<a class="doc" style="--c:#E84910" href="materiais/atalhos-de-teclado.pdf"><b>Atalhos de teclado</b><span>Windows, navegador e Word em português. 3 folhas para colar do lado do computador.</span><em>Abrir o PDF</em></a>
+<a class="doc" style="--c:#008BD2" href="materiais/guia-do-windows.pdf"><b>Guia do Windows para iniciantes</b><span>Mapa da área de trabalho, menu Iniciar, janelas, Explorador de Arquivos, atividade e 12 passo a passos.</span><em>Abrir o PDF</em></a>
+</div></section>
+<footer><div class="wrap"><div class="pills"><i style="background:#2549A5"></i><i style="background:#E84910"></i><i style="background:#008BD2"></i></div>
+SENAI-DF · Informática Básica · Laboratório de Digitação. Os recordes ficam salvos só no navegador de cada computador.</div></footer>
+
+<style>
+.kb{margin-top:20px;display:flex;flex-direction:column;gap:5px;overflow-x:auto;padding-bottom:4px}
+.kr{display:flex;gap:5px}
+.k{flex:none;height:46px;border-radius:9px;border:2px solid var(--line);background:var(--key);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.k.on{background:var(--lar)!important;border-color:var(--lar);color:#fff!important;transform:translateY(-2px);box-shadow:0 4px 0 #9b2f08}
+.dedos{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--soft)}
+.dedos span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
+.ceu{position:relative;height:380px;background:linear-gradient(var(--bg),var(--card));border:2px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.gota{position:absolute;font-weight:900;font-size:24px;background:var(--azul2);color:#fff;padding:4px 12px;border-radius:12px;white-space:nowrap}
+.gota.alvo2{background:var(--lar)}
+.chao{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--lar)}
+.lista-alvo{background:var(--bg);border-radius:14px;padding:14px 20px;margin:0 0 14px;font-size:20px}
+.lista-alvo li.feito{color:var(--ok);text-decoration:line-through}
+.res{font-size:22px;font-weight:900}
+.amostra{font-size:15px;color:var(--soft);margin-top:24px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=t=>t.normalize('NFC');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const rec={get(k){try{return JSON.parse(localStorage.getItem('lab-dig')||'{}')[k]}catch(e){return null}},
+  set(k,v){try{const o=JSON.parse(localStorage.getItem('lab-dig')||'{}');o[k]=v;localStorage.setItem('lab-dig',JSON.stringify(o))}catch(e){}}};
+
+
+// ---------- efeitos de game ----------
+let actx=null,combo=0;
+const CORES=['#E84910','#F4B731','#008BD2','#2549A5','#1F7A3A','#FFB37A'];
+const mudo=()=>rec.get('mudo')===true;
+function som(t){if(mudo())return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const notas={ok:[660,880],erro:[180,140],vit:[523,659,784,1047],tic:[440],ja:[880]}[t]||[440];
+ notas.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=t==='erro'?'sawtooth':'square';o.frequency.value=f;const t0=actx.currentTime+i*(t==='vit'?.12:.07);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.08,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+(t==='erro'?.25:.15));o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
+function centro(el){const r=(el||document.body).getBoundingClientRect();return [r.left+r.width/2,r.top+Math.min(r.height/2,60)]}
+function particulas(el,n=18){const [x,y]=centro(el);for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt';p.style.left=x+'px';p.style.top=y+'px';p.style.background=rnd(CORES);const a=Math.random()*Math.PI*2,d=60+Math.random()*120;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.setProperty('--r',(Math.random()*540)+'deg');document.body.appendChild(p);setTimeout(()=>p.remove(),800)}}
+function pop(el,txt,cls=''){const [x,y]=centro(el);const p=document.createElement('div');p.className='pop '+cls;p.textContent=txt;p.style.left=x+'px';p.style.top=(y-20)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function anima(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function xp(n){let v=(+rec.get('xp')||0)+n;rec.set('xp',v);hud(true)}
+function hud(sobe){const v=+rec.get('xp')||0,nv=Math.floor(v/200)+1,res=v%200;const antes=$('#nivel').textContent;$('#nivel').textContent='Nível '+nv;$('#xpb').style.width=(res/2)+'%';$('#xpt').textContent=v+' XP';
+ $('#mudo').textContent=mudo()?'🔇 Sem som':'🔊 Som ligado';if(sobe&&antes!=='Nível '+nv){pop($('#nivel'),'Subiu de nível!','combo');som('vit')}}
+function acerto(el,pontos=10){combo++;som('ok');particulas(el,combo>=5?28:16);anima(el,'brilha');pop(el,'+'+pontos);xp(pontos);if(combo>0&&combo%5===0){setTimeout(()=>pop(el,'Combo x'+combo+'!','combo'),250);xp(combo)}}
+function erro(el){combo=0;som('erro');anima(el,'treme')}
+function contagem(pronto){const d=document.createElement('div');d.className='cd';document.body.appendChild(d);const seq=['3','2','1','JÁ!'];let i=0;
+ const passo=()=>{if(i>=seq.length){d.remove();pronto&&pronto();return}d.innerHTML='<b>'+seq[i]+'</b>';som(i<3?'tic':'ja');i++;setTimeout(passo,i<4?520:420)};passo()}
+function vitoria(id,estrelas,texto,denovo){som('vit');const melhor=Math.max(+rec.get('st-'+id)||0,estrelas);rec.set('st-'+id,melhor);xp(estrelas*20);
+ const v=document.createElement('div');v.className='vit';const prox=JOGOS[(JOGOS.findIndex(j=>j.id===id)+1)%JOGOS.length];
+ v.innerHTML=`<div class="box"><h3>${['Boa tentativa!','Muito bem!','Mandou bem!','Perfeito!'][estrelas]}</h3><div class="stars">${[1,2,3].map(k=>`<span class="${k<=estrelas?'on':''}" style="animation-delay:${.25*k}s">★</span>`).join('')}</div><p>${esc(texto)}</p><div class="row" style="justify-content:center"><button class="btn-p" id="vj">Jogar de novo</button><button id="vp">Próximo: ${esc(prox.nome)}</button><button id="vm">Menu</button></div></div>`;
+ document.body.appendChild(v);for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=rnd(CORES);c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+ const fecha=()=>v.remove();v.querySelector('#vj').onclick=()=>{fecha();denovo?denovo():rota()};v.querySelector('#vp').onclick=()=>{fecha();location.hash=prox.id};v.querySelector('#vm').onclick=()=>{fecha();location.hash='inicio'};v.querySelector('#vj').focus()}
+const estrelasDe=(v,b3,b2)=>v>=b3?3:v>=b2?2:1;
+
+// ---------- teclado ABNT2 e dedos ----------
+const ROWS=[["'","1","2","3","4","5","6","7","8","9","0","-","=","⌫"],["Tab","q","w","e","r","t","y","u","i","o","p","´","[","Enter"],["Caps","a","s","d","f","g","h","j","k","l","ç","~","]"],["Shift","\\","z","x","c","v","b","n","m",",",".",";","/","Shift"],["Espaço"]];
+const W={"⌫":96,"Tab":70,"Enter":76,"Caps":84,"Shift":70,"Espaço":360};
+const DEDO={mindE:"1qaz'\\",anelE:"2wsx",medE:"3edc",indE:"45rtfgvb",indD:"67yuhjnm",medD:"8ik,",anelD:"9ol.",mindD:"0pç;/-=´[~]"};
+const DCOR={mindE:"#E3D7F3",anelE:"#CFE3F7",medE:"#D9EFD0",indE:"#F6E3A1",indD:"#FFD3B8",medD:"#D9EFD0",anelD:"#CFE3F7",mindD:"#E3D7F3"};
+const DNOME={mindE:"mindinho esquerdo",anelE:"anelar esquerdo",medE:"médio esquerdo",indE:"indicador esquerdo",indD:"indicador direito",medD:"médio direito",anelD:"anelar direito",mindD:"mindinho direito"};
+const dedoDe=ch=>{ch=ch.toLowerCase();if(ch===' ')return 'pol';for(const d in DEDO)if(DEDO[d].includes(ch))return d;return null};
+function teclado(){return '<div class="kb">'+ROWS.map(r=>'<div class="kr">'+r.map(k=>{const d=dedoDe(k);return `<div class="k" data-k="${esc(k)}" style="width:${W[k]||46}px;${d&&DCOR[d]?'background:'+DCOR[d]+';color:#14213D':''}">${esc(k)}</div>`}).join('')+'</div>').join('')+'</div>'+
+ '<div class="dedos"><span style="--c:#E3D7F3">mindinho</span><span style="--c:#CFE3F7">anelar</span><span style="--c:#D9EFD0">médio</span><span style="--c:#F6E3A1">indicador esquerdo</span><span style="--c:#FFD3B8">indicador direito</span>'+'<span style="--c:#FBFCFE">polegar: Espaço</span></div>'}
+function acende(ch){document.querySelectorAll('.k.on').forEach(e=>e.classList.remove('on'));if(!ch)return;let k=ch===' '?'Espaço':ch.toLowerCase();const e=document.querySelector(`.k[data-k="${CSS.escape(k)}"]`);if(e)e.classList.add('on')}
+
+// ---------- jogos ----------
+const JOGOS=[
+ {id:'teclas',nome:'Treino de teclas',sub:'Uma tecla por vez, com o dedo certo',tag:'Comece aqui'},
+ {id:'espaco',nome:'Separe as palavras',sub:'Use o Espaço entre as palavras',tag:'Espaço'},
+ {id:'apagar',nome:'Conserta o erro',sub:'Apague com Backspace e Delete',tag:'Backspace'},
+ {id:'enter',nome:'Lista com Enter',sub:'Um item em cada linha',tag:'Enter'},
+ {id:'acentos',nome:'Caça aos acentos',sub:'á ã â à ç sem errar',tag:'Acentos'},
+ {id:'maiusculas',nome:'Nomes com Shift',sub:'Maiúscula no lugar certo',tag:'Shift'},
+ {id:'simbolos',nome:'E-mail e telefone',sub:'@ ( ) - / e ponto',tag:'Símbolos'},
+ {id:'chuva',nome:'Chuva de palavras',sub:'Digite antes de cair no chão',tag:'Jogo'},
+ {id:'corrida',nome:'Corrida de 1 minuto',sub:'Quantas palavras por minuto?',tag:'Desafio'},
+ {id:'ditado',nome:'Ditado falado',sub:'O computador fala, você escreve',tag:'Ouvir'}];
+
+function menu(at){$('#menu').innerHTML=`<a href="#inicio" class="${!at||at==='inicio'?'on':''}">Início</a>`+JOGOS.map(j=>`<a href="#${j.id}" class="${at===j.id?'on':''}">${j.nome}</a>`).join('')}
+function inicio(){app.innerHTML='<div class="home">'+JOGOS.map(j=>{const r=rec.get(j.id);const st=+rec.get('st-'+j.id)||0;return `<a class="tile" href="#${j.id}"><i>${j.tag}</i><b>${j.nome}</b><span>${j.sub}</span><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${r!=null?`<i>Recorde: ${esc(r)}</i>`:''}</a>`}).join('')+'</div><p class="amostra">Dica para o instrutor: projete um jogo no telão e faça a turma jogar junto. Cada acerto dá XP; complete os jogos para ganhar até 3 estrelas.</p>'}
+
+function casca(j,how,corpo){app.innerHTML=`<section class="game"><h2>${j.nome}</h2><p class="how">${how}</p>${corpo}</section>`}
+
+// 1. teclas
+const FILEIRAS={meio:'asdfgjklç',cima:'qwertyuiop',baixo:'zxcvbnm',numeros:'1234567890',tudo:'asdfghjklçqwertyuiopzxcvbnm'};
+function teclas(){const j=JOGOS[0];let fil='meio',seq=[],i=0,ac=0,er=0;
+ casca(j,'Olhe a letra grande e aperte a tecla. A tecla acesa e a cor mostram qual dedo usar.',
+ `<div class="row" id="fils">${Object.keys(FILEIRAS).map(f=>`<button data-f="${f}">${{meio:'Fileira do meio',cima:'Fileira de cima',baixo:'Fileira de baixo',numeros:'Números',tudo:'Todas as letras'}[f]}</button>`).join('')}</div>
+ <div class="stats"><span class="stat">Acertos <em id="ac">0</em></span><span class="stat">Erros <em id="er">0</em></span><span class="stat">Faltam <em id="fa">30</em></span></div>
+ <div class="big" id="lt"></div><p class="msg" id="msg">Clique aqui e comece a digitar.</p>${teclado()}`);
+ const novo=()=>{seq=Array.from({length:30},()=>rnd(FILEIRAS[fil].split('')));i=ac=er=0;show()};
+ const show=()=>{$('#ac').textContent=ac;$('#er').textContent=er;$('#fa').textContent=seq.length-i;
+  if(i>=seq.length){const p=Math.round(ac/(ac+er)*100);$('#lt').textContent='🏁';$('#msg').className='msg ok';$('#msg').textContent=`Fim! Precisão de ${p}%. Escolha outra fileira ou aperte Enter para repetir.`;const r=rec.get('teclas');if(r==null||p>parseInt(r))rec.set('teclas',p+'%');acende(null);vitoria('teclas',estrelasDe(p,95,80),`Precisão de ${p}% com ${er} erros.`,novo);return}
+  const c=seq[i];$('#lt').textContent=c;acende(c);const d=dedoDe(c);$('#msg').className='msg';$('#msg').textContent=d?'Use o '+DNOME[d]+'.':''};
+ document.querySelectorAll('#fils button').forEach(b=>b.onclick=()=>{fil=b.dataset.f;novo()});
+ keyH=e=>{if(e.key==='Enter'&&i>=seq.length){novo();return}if(e.key.length!==1||i>=seq.length)return;e.preventDefault();
+  if(e.key.toLowerCase()===seq[i]){ac++;i++;acerto($('#lt'),5)}else{er++;erro($('#lt'));$('#er').textContent=er;$('#msg').className='msg err';$('#msg').textContent='Ops! Procure a tecla acesa.';return}show()};
+ novo()}
+
+// genérico: lista de frases digitadas num campo, conferindo exatamente
+function frases(j,how,itens,opt={}){let i=0,erros=0;const t0=Date.now();
+ casca(j,how,`<div class="stats"><span class="stat">Item <em id="ni">1</em> de ${itens.length}</span><span class="stat">Tentativas erradas <em id="ne">0</em></span></div>
+ <div class="alvo" id="alvo"></div><input class="entrada" id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="msg" id="msg"></p><p class="dica" id="dica"></p>
+ <div class="row"><button id="mostra">Mostrar dica</button><button id="pula">Pular</button></div>`);
+ const inp=$('#in');
+ const show=()=>{if(i>=itens.length){const s=Math.round((Date.now()-t0)/1000);$('#alvo').textContent='Parabéns! Você terminou.';$('#msg').className='msg ok';$('#msg').textContent=`${itens.length} itens em ${s} segundos, com ${erros} tentativas erradas.`;inp.disabled=true;rec.set(j.id,`${s}s`);vitoria(j.id,erros===0?3:erros<=3?2:1,`${itens.length} itens em ${s} segundos, com ${erros} tentativas erradas.`);return}
+  $('#ni').textContent=i+1;$('#ne').textContent=erros;const it=itens[i];$('#alvo').innerHTML=esc(opt.mostrar?opt.mostrar(it):it.alvo);$('#dica').textContent='';inp.value='';inp.focus()};
+ const pinta=()=>{if(opt.mostrar)return;const alvo=N(itens[i].alvo),v=N(inp.value);let h='';for(let k=0;k<alvo.length;k++){const c=esc(alvo[k]);h+=k<v.length?(v[k]===alvo[k]?`<span class="c">${c}</span>`:`<span class="x">${c}</span>`):(k===v.length?`<span class="n">${c}</span>`:c)}$('#alvo').innerHTML=h};
+ inp.addEventListener('input',()=>{if(i>=itens.length)return;pinta();if(opt.caps&&window._caps){$('#msg').className='msg err';$('#msg').textContent='O Caps Lock está ligado! Desligue e use o Shift.'}
+  if(N(inp.value)===N(itens[i].alvo)){$('#msg').className='msg ok';$('#msg').textContent=rnd(['Certinho!','Isso aí!','Mandou bem!','Perfeito!']);acerto($('#alvo'));i++;setTimeout(show,450)}});
+ inp.addEventListener('keydown',e=>{window._caps=e.getModifierState&&e.getModifierState('CapsLock');if(e.key==='Enter'&&N(inp.value)!==N(itens[i]?.alvo||'')){erros++;erro(inp);$('#ne').textContent=erros;$('#msg').className='msg err';$('#msg').textContent='Ainda não está igual. Confira as letras em vermelho.'}});
+ $('#mostra').onclick=()=>{if(itens[i])$('#dica').textContent=itens[i].dica||'Copie exatamente o que está no quadro.'};
+ $('#pula').onclick=()=>{i++;show()};show()}
+
+function espaco(){frases(JOGOS[1],'As palavras grudaram! Escreva a frase com um <b>Espaço</b> entre cada palavra (polegar na barra grande) e confira com o Enter.',
+ shuffle([["bomdiaturma","bom dia turma"],["eugostodecomputador","eu gosto de computador"],["hojetemaula","hoje tem aula"],["osenaiéaqui","o senai é aqui"],["minhamãecozinhabem","minha mãe cozinha bem"],["vamosaprenderjuntos","vamos aprender juntos"],["abraoblocodenotas","abra o bloco de notas"],["salveoseutrabalho","salve o seu trabalho"]]).map(([g,a])=>({alvo:a,g,dica:'Separe assim: '+a.split(' ').join(' | ')})),{mostrar:it=>it.g})}
+
+function apagar(){const j=JOGOS[2];const T=shuffle([["O compuutador é muito legaal.","O computador é muito legal."],["Eu mooro em Brassília.","Eu moro em Brasília."],["Hojee eu aprendi a apagarr.","Hoje eu aprendi a apagar."],["O mousse tem dois botõess.","O mouse tem dois botões."],["Salvve o arquivo na passta.","Salve o arquivo na pasta."],["A tecla Enter pulla linha.","A tecla Enter pula linha."]]);let i=0,bk=0,del=0,ins=0;
+ casca(j,'O texto tem letras sobrando. Clique logo depois da letra errada e aperte <b>Backspace</b> (apaga para trás) ou clique antes dela e aperte <b>Delete</b> (apaga para frente). Use as setas para andar.',
+ `<div class="stats"><span class="stat">Frase <em id="ni">1</em> de ${T.length}</span><span class="stat">Backspace <em id="bk">0</em></span><span class="stat">Delete <em id="de">0</em></span></div>
+ <p class="dica">Deve ficar assim:</p><div class="alvo" id="alvo"></div><input class="entrada" id="in" spellcheck="false"><p class="msg" id="msg"></p>`);
+ const inp=$('#in');const show=()=>{if(i>=T.length){$('#alvo').textContent='Tudo consertado!';inp.disabled=true;$('#msg').className='msg ok';$('#msg').textContent=`Você usou Backspace ${bk} vezes e Delete ${del} vezes.`;rec.set('apagar','completo');vitoria('apagar',ins===0?3:ins<=3?2:1,`Backspace ${bk} vezes, Delete ${del} vezes.`);return}$('#ni').textContent=i+1;$('#alvo').textContent=T[i][1];inp.value=T[i][0];inp.focus();inp.setSelectionRange(0,0)};
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'){bk++;$('#bk').textContent=bk}if(e.key==='Delete'){del++;$('#de').textContent=del}});
+ inp.addEventListener('input',e=>{if(e.inputType&&e.inputType.startsWith('insert')){ins++;erro(inp);$('#msg').className='msg err';$('#msg').textContent='Aqui não precisa escrever: só apagar o que sobra.'}
+  if(N(inp.value)===N(T[i][1])){$('#msg').className='msg ok';$('#msg').textContent='Consertado!';acerto($('#alvo'),15);i++;setTimeout(show,500)}});show()}
+
+function enter(){const j=JOGOS[3];const L=[["arroz","feijão","ovo","banana","pão"],["teclado","mouse","monitor","gabinete"],["segunda","terça","quarta","quinta","sexta"],["Ana","Bruno","Carla","Davi","Eva"]];let i=0;
+ casca(j,'Escreva cada item e aperte <b>Enter</b> para pular para a linha de baixo. Um item por linha, na mesma ordem.',
+ `<div class="stats"><span class="stat">Lista <em id="ni">1</em> de ${L.length}</span></div><ol class="lista-alvo" id="alvo"></ol><textarea class="entrada" id="in" spellcheck="false"></textarea><p class="msg" id="msg"></p>`);
+ const inp=$('#in');const show=()=>{if(i>=L.length){$('#alvo').innerHTML='<li class="feito">Todas as listas prontas!</li>';inp.disabled=true;rec.set('enter','completo');vitoria('enter',3,'Todas as listas prontas, um item em cada linha.');return}$('#ni').textContent=i+1;inp.value='';chk();inp.focus()};
+ let feitos=0;const chk=()=>{const ls=N(inp.value).split('\n').map(s=>s.trim());let ok=0;$('#alvo').innerHTML=L[i].map((it,k)=>{const f=ls[k]===it;if(f)ok++;return `<li class="${f?'feito':''}">${esc(it)}</li>`}).join('');
+  if(ok>feitos&&ok<L[i].length){som('ok');particulas($('#alvo'),8)}feitos=ok;if(ok===L[i].length){feitos=0;$('#msg').className='msg ok';$('#msg').textContent='Lista completa!';acerto($('#alvo'),20);i++;setTimeout(show,600)}else{$('#msg').className='msg';$('#msg').textContent=`${ok} de ${L[i].length} itens certos.`}};
+ inp.addEventListener('input',chk);show()}
+
+const DIC={'á':'aperte ´ e depois a','é':'aperte ´ e depois e','í':'aperte ´ e depois i','ó':'aperte ´ e depois o','ú':'aperte ´ e depois u','ã':'aperte ~ e depois a','õ':'aperte ~ e depois o','â':'Shift + ~ e depois a','ê':'Shift + ~ e depois e','ô':'Shift + ~ e depois o','à':'Shift + ´ e depois a','ç':'tecla Ç, do lado do L'};
+const dicaAc=p=>[...new Set([...p.toLowerCase()].filter(c=>DIC[c]))].map(c=>`${c}: ${DIC[c]}`).join(' · ');
+function acentos(){frases(JOGOS[4],'Escreva a palavra igualzinha. Acento é em dois tempos: <b>primeiro o acento</b> (não aparece nada), <b>depois a letra</b>.',
+ shuffle(["café","você","mãe","avó","avô","pão","coração","maçã","também","três","música","lâmpada","limões","às vezes","informática","atenção","já","açúcar","país","cinema à noite"]).slice(0,12).map(p=>({alvo:p,dica:dicaAc(p)})))}
+
+function maiusculas(){frases(JOGOS[5],'Nomes começam com letra maiúscula. Segure o <b>Shift</b>, aperte a letra e solte. Não use o Caps Lock.',
+ shuffle(["Ana Souza","Brasília","Taguatinga","Maria Clara","João Pedro","Distrito Federal","SENAI","Bom dia, turma.","Eu moro no Brasil.","Hoje é Segunda-feira.","Ceilândia","Word e Windows"]).map(p=>({alvo:p,dica:'Letras maiúsculas aqui: '+([...p].filter(c=>c!==c.toLowerCase()).join(' ')||'nenhuma')})),{caps:true})}
+
+function simbolos(){frases(JOGOS[6],'Símbolos ficam na parte de cima das teclas: segure o <b>Shift</b> para usar. O @ é <b>Shift + 2</b>.',
+ shuffle([["ana.souza@gmail.com","@ = Shift + 2"],["joao123@hotmail.com","@ = Shift + 2"],["(61) 99999-0000","( = Shift + 9 · ) = Shift + 0 · - do lado do 0"],["07/12/2026","/ fica perto do Shift direito"],["Que horas são?","? = Shift + /"],["Parabéns!","! = Shift + 1"],["senai.br","o ponto fica perto do Shift direito"],["R$ 25,00","$ = Shift + 4"]]).map(([a,d])=>({alvo:a,dica:d})))}
+
+// chuva
+const PAL=["casa","bola","mouse","tela","pasta","sala","dado","fogo","arquivo","janela","tecla","aula","salvar","dedo","mesa","copo","lápis","café","pão","você","senai","enter","linha","texto","festa","gato","sol","rua","livro","porta"];
+function chuva(){const j=JOGOS[7];let gotas=[],pts=0,vidas=5,vel=.07,run=false,last=0,acc=0,raf;
+ casca(j,'As palavras caem do céu. Digite a palavra e aperte <b>Espaço</b> ou <b>Enter</b> para estourar. Se cair no chão, perde uma vida.',
+ `<div class="stats"><span class="stat">Pontos <em id="pt">0</em></span><span class="stat">Vidas <em id="vd">5</em></span><span class="stat">Recorde <em>${esc(rec.get('chuva')||0)}</em></span></div>
+ <div class="ceu" id="ceu"><div class="chao"></div></div><input class="entrada" id="in" placeholder="Digite aqui" autocomplete="off" spellcheck="false"><div class="row"><button class="btn-p" id="go">Começar</button></div><p class="msg" id="msg"></p>`);
+ const ceu=$('#ceu'),inp=$('#in');
+ const nova=()=>{const el=document.createElement('div');el.className='gota';el.textContent=rnd(PAL);ceu.appendChild(el);const x=Math.random()*(ceu.clientWidth-el.offsetWidth-10)+5;gotas.push({el,y:-40,x,w:el.textContent});el.style.left=x+'px'};
+ const fim=()=>{run=false;cancelAnimationFrame(raf);$('#msg').className='msg err';$('#msg').textContent=`Fim de jogo! ${pts} pontos.`;if(pts>(+rec.get('chuva')||0))rec.set('chuva',pts);$('#go').textContent='Jogar de novo';vitoria('chuva',estrelasDe(pts,30,15),`Você estourou ${pts} palavras.`,()=>$('#go').click())};
+ const loop=t=>{if(!run)return;if(!ceu.isConnected){run=false;return}const dt=Math.min(50,t-(last||t));last=t;acc+=dt;if(acc>Math.max(1100,2800-pts*50)){acc=0;nova()}
+  const H=ceu.clientHeight;gotas=gotas.filter(g=>{g.y+=vel*dt*(1+pts/25);g.el.style.top=g.y+'px';if(g.y>H-40){g.el.remove();erro(ceu);vidas--;$('#vd').textContent=vidas;if(vidas<=0)fim();return false}return true});
+  const v=N(inp.value.trim());gotas.forEach(g=>g.el.classList.toggle('alvo2',v&&g.w.startsWith(v)));raf=requestAnimationFrame(loop)};
+ const tenta=()=>{const v=N(inp.value.trim());const k=gotas.findIndex(g=>g.w===v);if(k>=0){acerto(gotas[k].el);gotas[k].el.remove();gotas.splice(k,1);pts++;$('#pt').textContent=pts}else if(v){erro(inp)}inp.value=''};
+ inp.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tenta()}});
+ $('#go').onclick=()=>{gotas.forEach(g=>g.el.remove());gotas=[];pts=0;vidas=5;acc=2000;last=0;$('#pt').textContent=0;$('#vd').textContent=5;$('#msg').textContent='';contagem(()=>{run=true;inp.focus();raf=requestAnimationFrame(loop)})};
+ limpar=()=>{run=false;cancelAnimationFrame(raf)}}
+
+// corrida
+const TEXTOS=["O computador é uma ferramenta de trabalho. Com ele podemos escrever, pesquisar, mandar mensagens e guardar arquivos. Quanto mais a gente treina, mais fácil fica usar o teclado sem olhar.",
+ "Na aula de hoje vamos treinar a digitação. Coloque as mãos na fileira do meio, olhe para a tela e digite com calma. Primeiro certo, depois rápido.",
+ "Um bom aprendiz chega no horário, pergunta quando tem dúvida e ajuda os colegas. No trabalho, saber usar o computador abre muitas portas."];
+function corrida(){const j=JOGOS[8];let alvo=rnd(TEXTOS),t0=0,tm,fim=false;
+ casca(j,'Copie o texto. O relógio começa na primeira tecla e para em 1 minuto. Letra verde está certa, vermelha está errada.',
+ `<div class="stats"><span class="stat">Tempo <em id="tp">60</em>s</span><span class="stat">Palavras por minuto <em id="ppm">0</em></span><span class="stat">Precisão <em id="pr">100</em>%</span><span class="stat">Recorde <em>${esc(rec.get('corrida')||'-')}</em></span></div>
+ <div class="alvo" id="alvo" style="font-size:24px;font-weight:700"></div><textarea class="entrada" id="in" spellcheck="false" style="min-height:140px"></textarea><div class="row"><button id="nv">Outro texto</button></div><p class="msg" id="msg"></p>`);
+ const inp=$('#in');
+ const conta=()=>{const v=N(inp.value),a=N(alvo);let c=0,h='';for(let k=0;k<a.length;k++){const ch=esc(a[k]);if(k<v.length){if(v[k]===a[k]){c++;h+=`<span class="c">${ch}</span>`}else h+=`<span class="x">${ch}</span>`}else h+=k===v.length?`<span class="n">${ch}</span>`:ch}$('#alvo').innerHTML=h;
+  const min=t0?Math.max((Date.now()-t0)/60000,1/60):1/60;$('#ppm').textContent=Math.round(c/5/min);$('#pr').textContent=v.length?Math.round(c/v.length*100):100;return c};
+ const acabou=()=>{fim=true;clearInterval(tm);inp.disabled=true;const p=$('#ppm').textContent;$('#msg').className='msg ok';$('#msg').textContent=`Resultado: ${p} palavras por minuto com ${$('#pr').textContent}% de precisão.`;if(+p>(parseInt(rec.get('corrida'))||0))rec.set('corrida',p+' ppm');vitoria('corrida',estrelasDe(+p,25,15),`${p} palavras por minuto com ${$('#pr').textContent}% de precisão.`)};
+ inp.addEventListener('input',()=>{if(fim)return;if(!t0){t0=Date.now();tm=setInterval(()=>{const r=60-Math.floor((Date.now()-t0)/1000);$('#tp').textContent=Math.max(r,0);conta();if(r<=0)acabou()},250)}conta();if(N(inp.value).length>=N(alvo).length)acabou()});
+ $('#nv').onclick=()=>{clearInterval(tm);corrida()};limpar=()=>clearInterval(tm);conta()}
+
+// ditado
+const DIT=["computador","teclado","janela","arquivo","pasta","você","coração","maçã","internet","senha","segurança","currículo","aprendiz","trabalho","amanhã","informática"];
+function ditado(){const j=JOGOS[9];const ok='speechSynthesis' in window;const lista=shuffle(DIT).slice(0,10);let i=0,ac=0;
+ casca(j,'Clique em <b>Ouvir</b>, escute a palavra e escreva. Aperte <b>Enter</b> para conferir. Use fone ou deixe o som do computador ligado.',
+ `<div class="stats"><span class="stat">Palavra <em id="ni">1</em> de 10</span><span class="stat">Acertos <em id="ac">0</em></span></div>
+ ${ok?'':'<p class="msg err">Este navegador não consegue falar. Use o Chrome ou o Edge, ou peça para o instrutor ditar.</p>'}
+ <div class="row"><button class="btn-p" id="ouve">🔊 Ouvir</button><button id="rev">Mostrar a palavra</button></div><input class="entrada" id="in" style="margin-top:14px" autocomplete="off" spellcheck="false"><p class="msg" id="msg"></p>`);
+ const inp=$('#in');const fala=()=>{if(!ok||i>=lista.length)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lista[i]);u.lang='pt-BR';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('pt'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+ const prox=()=>{if(i>=lista.length){$('#msg').className='msg ok';$('#msg').textContent=`Fim! Você acertou ${ac} de 10.`;inp.disabled=true;if(ac>(parseInt(rec.get('ditado'))||0))rec.set('ditado',ac+' de 10');vitoria('ditado',estrelasDe(ac,9,6),`Você acertou ${ac} de 10 palavras.`);return}$('#ni').textContent=i+1;inp.value='';inp.focus()};
+ inp.addEventListener('keydown',e=>{if(e.key!=='Enter'||i>=lista.length)return;const certo=N(inp.value.trim().toLowerCase())===N(lista[i]);if(certo){ac++;acerto(inp);$('#ac').textContent=ac;$('#msg').className='msg ok';$('#msg').textContent='Certo: '+lista[i]}else{erro(inp);$('#msg').className='msg err';$('#msg').textContent='Era: '+lista[i]}i++;prox();setTimeout(fala,900)});
+ $('#ouve').onclick=fala;$('#rev').onclick=()=>{if(lista[i])$('#msg').textContent='A palavra é: '+lista[i]};prox()}
+
+// ---------- rota ----------
+let keyH=null,limpar=null;
+document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
+const R={teclas,espaco,apagar,enter,acentos,maiusculas,simbolos,chuva,corrida,ditado};
+function rota(){if(location.hash==='#materiais'){menu('');inicio();setTimeout(()=>document.getElementById('materiais').scrollIntoView({behavior:'smooth'}),60);return}if(limpar){limpar();limpar=null}keyH=null;combo=0;document.querySelectorAll('.vit,.cd').forEach(e=>e.remove());const h=location.hash.slice(1);menu(h);(R[h]||inicio)();if(R[h])document.getElementById('app').scrollIntoView();else window.scrollTo(0,0);
+ if(R[h]&&h!=='chuva'){const f=document.activeElement;f&&f.blur&&f.blur();contagem(()=>{const inp=$('#in');if(inp&&!inp.disabled)inp.focus()})}}
+$('#mudo').onclick=()=>{rec.set('mudo',!mudo());hud()};
+$('#flut').innerHTML=['A','S','D','F','J','K','L','Ç','@','Enter','á','?'].map((k,i)=>`<span style="left:${4+i*8}%;animation-duration:${9+(i%4)*3}s;animation-delay:-${i*1.7}s;${k.length>2?'width:80px':''}">${k}</span>`).join('');
+hud();
+addEventListener('hashchange',rota);rota();
+}
+</script>
+</body>
+</html>
