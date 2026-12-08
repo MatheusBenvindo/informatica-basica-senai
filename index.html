@@ -53,7 +53,7 @@ footer .pills{display:flex;gap:6px;margin-bottom:10px}footer .pills i{display:bl
 main{max-width:1120px;margin:0 auto;padding:28px 24px 50px}
 </style>
 <header class="barra"><div class="wrap"><a class="brand" href="#inicio">Informática Básica</a>
-<nav aria-label="Principal"><a href="#inicio">Jogos</a><a href="#materiais">Materiais</a></nav>
+<nav aria-label="Principal"><a href="#inicio">Jogos</a><a href="missao.html">Missão PC</a><a href="#materiais">Materiais</a></nav>
 <img src="assets/senai-branco.png" alt="SENAI"></div></header>
 <section class="top"><div class="wrap">
   <div class="kicker">SENAI-DF · Informática Básica · Aprendizagem</div>
@@ -156,6 +156,7 @@ SENAI-DF · Informática Básica · Laboratório de Digitação. Os recordes fic
 .lista-alvo li.feito{color:var(--ok);text-decoration:line-through}
 .res{font-size:22px;font-weight:900}
 .amostra{font-size:15px;color:var(--soft);margin-top:24px}
+.missao{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:var(--azul2);color:#fff;border-radius:18px;padding:20px 24px;margin-bottom:18px;text-decoration:none;border-left:10px solid var(--lar);transition:transform .15s}.missao:hover{transform:translateY(-3px)}.missao i{font-style:normal;color:#FFB08F;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.missao b{display:block;font-size:28px;line-height:1.1}.missao>span>span{color:#DDE6F6;max-width:640px;display:block}.missao em{font-style:normal;background:var(--lar);border-radius:12px;padding:10px 18px;font-weight:800;white-space:nowrap}
 </style>
 
 <script>
@@ -219,7 +220,7 @@ const JOGOS=[
  {id:'ditado',nome:'Ditado falado',sub:'O computador fala, você escreve',tag:'Ouvir'}];
 
 function menu(at){$('#menu').innerHTML=`<a href="#inicio" class="${!at||at==='inicio'?'on':''}">Início</a>`+JOGOS.map(j=>`<a href="#${j.id}" class="${at===j.id?'on':''}">${j.nome}</a>`).join('')}
-function inicio(){app.innerHTML='<div class="home">'+JOGOS.map(j=>{const r=rec.get(j.id);const st=+rec.get('st-'+j.id)||0;return `<a class="tile" href="#${j.id}"><i>${j.tag}</i><b>${j.nome}</b><span>${j.sub}</span><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${r!=null?`<i>Recorde: ${esc(r)}</i>`:''}</a>`}).join('')+'</div><p class="amostra">Dica para o instrutor: projete um jogo no telão e faça a turma jogar junto. Cada acerto dá XP; complete os jogos para ganhar até 3 estrelas.</p>'}
+function inicio(){app.innerHTML='<a class="missao" href="missao.html"><span><i>Atividade longa · aulas 1, 2 e 3</i><b>Missão PC</b><span>Seis fases: computador, mouse, teclado, janelas e troca de programas. Cada fase vale uma palavra-chave para o Bloco de Notas.</span></span><em>Começar a missão →</em></a><div class="home">'+JOGOS.map(j=>{const r=rec.get(j.id);const st=+rec.get('st-'+j.id)||0;return `<a class="tile" href="#${j.id}"><i>${j.tag}</i><b>${j.nome}</b><span>${j.sub}</span><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${r!=null?`<i>Recorde: ${esc(r)}</i>`:''}</a>`}).join('')+'</div><p class="amostra">Dica para o instrutor: projete um jogo no telão e faça a turma jogar junto. Cada acerto dá XP; complete os jogos para ganhar até 3 estrelas.</p>'}
 
 function casca(j,how,corpo){app.innerHTML=`<section class="game"><h2>${j.nome}</h2><p class="how">${how}</p>${corpo}</section>`}
 
