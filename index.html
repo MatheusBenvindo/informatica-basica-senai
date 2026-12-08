@@ -6,7 +6,7 @@
 <title>Laboratório de Digitação</title>
 <meta name="claude:search" content="Laboratório de digitação com dez jogos e práticas para quem está começando no computador: treino de teclas por fileira, espaço, Backspace, Enter, acentos, maiúsculas, símbolos, chuva de palavras, corrida de um minuto e ditado falado. Mostra um teclado brasileiro ABNT2 com a tecla e o dedo certos, conta acertos e guarda o recorde de cada jogo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#164194">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Laboratório de Digitação do SENAI-DF: jogos para treinar teclado, espaço, Backspace, Enter, acentos, maiúsculas e símbolos.">
@@ -56,11 +56,11 @@ main{max-width:1120px;margin:0 auto;padding:28px 24px 50px}
 <nav aria-label="Principal"><a href="#inicio">Jogos</a><a href="missao.html">Missão PC</a><a href="#materiais">Materiais</a></nav>
 <img src="assets/senai-branco.png" alt="SENAI"></div></header>
 <section class="top"><div class="wrap">
-  <div class="kicker">SENAI-DF · Informática Básica · Aprendizagem</div>
+  <div class="kicker">Aprendizagem SENAI-DF</div>
   <h1>Laboratório de Digitação</h1>
   <div class="flut" id="flut"></div>
   <p>Escolha um jogo. Primeiro certo, depois rápido.</p>
-  <div class="hud"><span class="nivel" id="nivel">Nível 1</span><span class="xpbar"><i id="xpb"></i></span><span class="xptxt" id="xpt">0 XP</span><button class="mudo" id="mudo">🔊 Som ligado</button></div>
+  <div class="hud"><span class="nivel" id="nivel">Nível 1</span><span class="xpbar"><i id="xpb"></i></span><span class="xptxt" id="xpt">0 XP</span><button class="mudo" id="mudo">Som ligado</button></div>
   <nav class="menu" id="menu"></nav>
 </div></section>
 
@@ -139,7 +139,7 @@ textarea.entrada{font-size:22px;min-height:220px;line-height:1.5}
 <a class="doc" style="--c:#008BD2" href="materiais/guia-do-windows.pdf"><b>Guia do Windows para iniciantes</b><span>Mapa da área de trabalho, menu Iniciar, janelas, Explorador de Arquivos, atividade e 12 passo a passos.</span><em>Abrir o PDF</em></a>
 </div></section>
 <footer><div class="wrap"><div class="pills"><i style="background:#2549A5"></i><i style="background:#E84910"></i><i style="background:#008BD2"></i></div>
-SENAI-DF · Informática Básica · Laboratório de Digitação. Os recordes ficam salvos só no navegador de cada computador.</div></footer>
+SENAI-DF, Informática Básica. Os recordes ficam salvos só no navegador de cada computador.</div></footer>
 
 <style>
 .kb{margin-top:20px;display:flex;flex-direction:column;gap:5px;overflow-x:auto;padding-bottom:4px}
@@ -159,6 +159,7 @@ SENAI-DF · Informática Básica · Laboratório de Digitação. Os recordes fic
 .missao{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:var(--azul2);color:#fff;border-radius:18px;padding:20px 24px;margin-bottom:18px;text-decoration:none;border-left:10px solid var(--lar);transition:transform .15s}.missao:hover{transform:translateY(-3px)}.missao i{font-style:normal;color:#FFB08F;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.missao b{display:block;font-size:28px;line-height:1.1}.missao>span>span{color:#DDE6F6;max-width:640px;display:block}.missao em{font-style:normal;background:var(--lar);border-radius:12px;padding:10px 18px;font-weight:800;white-space:nowrap}
 </style>
 
+<script src="assets/icones.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -183,14 +184,14 @@ function pop(el,txt,cls=''){const [x,y]=centro(el);const p=document.createElemen
 function anima(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 function xp(n){let v=(+rec.get('xp')||0)+n;rec.set('xp',v);hud(true)}
 function hud(sobe){const v=+rec.get('xp')||0,nv=Math.floor(v/200)+1,res=v%200;const antes=$('#nivel').textContent;$('#nivel').textContent='Nível '+nv;$('#xpb').style.width=(res/2)+'%';$('#xpt').textContent=v+' XP';
- $('#mudo').textContent=mudo()?'🔇 Sem som':'🔊 Som ligado';if(sobe&&antes!=='Nível '+nv){pop($('#nivel'),'Subiu de nível!','combo');som('vit')}}
+ $('#mudo').innerHTML=mudo()?IC('mudo')+' Sem som':IC('som')+' Som ligado';if(sobe&&antes!=='Nível '+nv){pop($('#nivel'),'Subiu de nível!','combo');som('vit')}}
 function acerto(el,pontos=10){combo++;som('ok');particulas(el,combo>=5?28:16);anima(el,'brilha');pop(el,'+'+pontos);xp(pontos);if(combo>0&&combo%5===0){setTimeout(()=>pop(el,'Combo x'+combo+'!','combo'),250);xp(combo)}}
 function erro(el){combo=0;som('erro');anima(el,'treme')}
 function contagem(pronto){const d=document.createElement('div');d.className='cd';document.body.appendChild(d);const seq=['3','2','1','JÁ!'];let i=0;
  const passo=()=>{if(i>=seq.length){d.remove();pronto&&pronto();return}d.innerHTML='<b>'+seq[i]+'</b>';som(i<3?'tic':'ja');i++;setTimeout(passo,i<4?520:420)};passo()}
 function vitoria(id,estrelas,texto,denovo){som('vit');const melhor=Math.max(+rec.get('st-'+id)||0,estrelas);rec.set('st-'+id,melhor);xp(estrelas*20);
  const v=document.createElement('div');v.className='vit';const prox=JOGOS[(JOGOS.findIndex(j=>j.id===id)+1)%JOGOS.length];
- v.innerHTML=`<div class="box"><h3>${['Boa tentativa!','Muito bem!','Mandou bem!','Perfeito!'][estrelas]}</h3><div class="stars">${[1,2,3].map(k=>`<span class="${k<=estrelas?'on':''}" style="animation-delay:${.25*k}s">★</span>`).join('')}</div><p>${esc(texto)}</p><div class="row" style="justify-content:center"><button class="btn-p" id="vj">Jogar de novo</button><button id="vp">Próximo: ${esc(prox.nome)}</button><button id="vm">Menu</button></div></div>`;
+ v.innerHTML=`<div class="box"><h3>${['Fim de jogo','Fim de jogo','Bom resultado','Resultado máximo'][estrelas]}</h3><div class="stars">${[1,2,3].map(k=>`<span class="${k<=estrelas?'on':''}" style="animation-delay:${.25*k}s">★</span>`).join('')}</div><p>${esc(texto)}</p><div class="row" style="justify-content:center"><button class="btn-p" id="vj">Jogar de novo</button><button id="vp">Próximo: ${esc(prox.nome)}</button><button id="vm">Menu</button></div></div>`;
  document.body.appendChild(v);for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=rnd(CORES);c.style.animationDuration=(1.6+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
  const fecha=()=>v.remove();v.querySelector('#vj').onclick=()=>{fecha();denovo?denovo():rota()};v.querySelector('#vp').onclick=()=>{fecha();location.hash=prox.id};v.querySelector('#vm').onclick=()=>{fecha();location.hash='inicio'};v.querySelector('#vj').focus()}
 const estrelasDe=(v,b3,b2)=>v>=b3?3:v>=b2?2:1;
@@ -220,7 +221,7 @@ const JOGOS=[
  {id:'ditado',nome:'Ditado falado',sub:'O computador fala, você escreve',tag:'Ouvir'}];
 
 function menu(at){$('#menu').innerHTML=`<a href="#inicio" class="${!at||at==='inicio'?'on':''}">Início</a>`+JOGOS.map(j=>`<a href="#${j.id}" class="${at===j.id?'on':''}">${j.nome}</a>`).join('')}
-function inicio(){app.innerHTML='<a class="missao" href="missao.html"><span><i>Atividade longa · aulas 1, 2 e 3</i><b>Missão PC</b><span>Seis fases: computador, mouse, teclado, janelas e troca de programas. Cada fase vale uma palavra-chave para o Bloco de Notas.</span></span><em>Começar a missão →</em></a><div class="home">'+JOGOS.map(j=>{const r=rec.get(j.id);const st=+rec.get('st-'+j.id)||0;return `<a class="tile" href="#${j.id}"><i>${j.tag}</i><b>${j.nome}</b><span>${j.sub}</span><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${r!=null?`<i>Recorde: ${esc(r)}</i>`:''}</a>`}).join('')+'</div><p class="amostra">Dica para o instrutor: projete um jogo no telão e faça a turma jogar junto. Cada acerto dá XP; complete os jogos para ganhar até 3 estrelas.</p>'}
+function inicio(){app.innerHTML='<a class="missao" href="missao.html"><span><i>Atividade longa das aulas 1, 2 e 3</i><b>Missão PC</b><span>Seis fases: computador, mouse, teclado, janelas e troca de programas. Cada fase vale uma palavra-chave para o Bloco de Notas.</span></span><em>Começar a missão</em></a><div class="home">'+JOGOS.map(j=>{const r=rec.get(j.id);const st=+rec.get('st-'+j.id)||0;return `<a class="tile" href="#${j.id}"><i>${j.tag}</i><b>${j.nome}</b><span>${j.sub}</span><div class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>${r!=null?`<i>Recorde: ${esc(r)}</i>`:''}</a>`}).join('')+'</div>'}
 
 function casca(j,how,corpo){app.innerHTML=`<section class="game"><h2>${j.nome}</h2><p class="how">${how}</p>${corpo}</section>`}
 
@@ -233,7 +234,7 @@ function teclas(){const j=JOGOS[0];let fil='meio',seq=[],i=0,ac=0,er=0;
  <div class="big" id="lt"></div><p class="msg" id="msg">Clique aqui e comece a digitar.</p>${teclado()}`);
  const novo=()=>{seq=Array.from({length:30},()=>rnd(FILEIRAS[fil].split('')));i=ac=er=0;show()};
  const show=()=>{$('#ac').textContent=ac;$('#er').textContent=er;$('#fa').textContent=seq.length-i;
-  if(i>=seq.length){const p=Math.round(ac/(ac+er)*100);$('#lt').textContent='🏁';$('#msg').className='msg ok';$('#msg').textContent=`Fim! Precisão de ${p}%. Escolha outra fileira ou aperte Enter para repetir.`;const r=rec.get('teclas');if(r==null||p>parseInt(r))rec.set('teclas',p+'%');acende(null);vitoria('teclas',estrelasDe(p,95,80),`Precisão de ${p}% com ${er} erros.`,novo);return}
+  if(i>=seq.length){const p=Math.round(ac/(ac+er)*100);$('#lt').innerHTML=IC('bandeira');$('#msg').className='msg ok';$('#msg').textContent=`Fim! Precisão de ${p}%. Escolha outra fileira ou aperte Enter para repetir.`;const r=rec.get('teclas');if(r==null||p>parseInt(r))rec.set('teclas',p+'%');acende(null);vitoria('teclas',estrelasDe(p,95,80),`Precisão de ${p}% com ${er} erros.`,novo);return}
   const c=seq[i];$('#lt').textContent=c;acende(c);const d=dedoDe(c);$('#msg').className='msg';$('#msg').textContent=d?'Use o '+DNOME[d]+'.':''};
  document.querySelectorAll('#fils button').forEach(b=>b.onclick=()=>{fil=b.dataset.f;novo()});
  keyH=e=>{if(e.key==='Enter'&&i>=seq.length){novo();return}if(e.key.length!==1||i>=seq.length)return;e.preventDefault();
@@ -276,7 +277,7 @@ function enter(){const j=JOGOS[3];const L=[["arroz","feijão","ovo","banana","p�
  inp.addEventListener('input',chk);show()}
 
 const DIC={'á':'aperte ´ e depois a','é':'aperte ´ e depois e','í':'aperte ´ e depois i','ó':'aperte ´ e depois o','ú':'aperte ´ e depois u','ã':'aperte ~ e depois a','õ':'aperte ~ e depois o','â':'Shift + ~ e depois a','ê':'Shift + ~ e depois e','ô':'Shift + ~ e depois o','à':'Shift + ´ e depois a','ç':'tecla Ç, do lado do L'};
-const dicaAc=p=>[...new Set([...p.toLowerCase()].filter(c=>DIC[c]))].map(c=>`${c}: ${DIC[c]}`).join(' · ');
+const dicaAc=p=>[...new Set([...p.toLowerCase()].filter(c=>DIC[c]))].map(c=>`${c}: ${DIC[c]}`).join('; ');
 function acentos(){frases(JOGOS[4],'Escreva a palavra igualzinha. Acento é em dois tempos: <b>primeiro o acento</b> (não aparece nada), <b>depois a letra</b>.',
  shuffle(["café","você","mãe","avó","avô","pão","coração","maçã","também","três","música","lâmpada","limões","às vezes","informática","atenção","já","açúcar","país","cinema à noite"]).slice(0,12).map(p=>({alvo:p,dica:dicaAc(p)})))}
 
@@ -284,7 +285,7 @@ function maiusculas(){frases(JOGOS[5],'Nomes começam com letra maiúscula. Segu
  shuffle(["Ana Souza","Brasília","Taguatinga","Maria Clara","João Pedro","Distrito Federal","SENAI","Bom dia, turma.","Eu moro no Brasil.","Hoje é Segunda-feira.","Ceilândia","Word e Windows"]).map(p=>({alvo:p,dica:'Letras maiúsculas aqui: '+([...p].filter(c=>c!==c.toLowerCase()).join(' ')||'nenhuma')})),{caps:true})}
 
 function simbolos(){frases(JOGOS[6],'Símbolos ficam na parte de cima das teclas: segure o <b>Shift</b> para usar. O @ é <b>Shift + 2</b>.',
- shuffle([["ana.souza@gmail.com","@ = Shift + 2"],["joao123@hotmail.com","@ = Shift + 2"],["(61) 99999-0000","( = Shift + 9 · ) = Shift + 0 · - do lado do 0"],["07/12/2026","/ fica perto do Shift direito"],["Que horas são?","? = Shift + /"],["Parabéns!","! = Shift + 1"],["senai.br","o ponto fica perto do Shift direito"],["R$ 25,00","$ = Shift + 4"]]).map(([a,d])=>({alvo:a,dica:d})))}
+ shuffle([["ana.souza@gmail.com","@ = Shift + 2"],["joao123@hotmail.com","@ = Shift + 2"],["(61) 99999-0000","( = Shift + 9; ) = Shift + 0; - do lado do 0"],["07/12/2026","/ fica perto do Shift direito"],["Que horas são?","? = Shift + /"],["Parabéns!","! = Shift + 1"],["senai.br","o ponto fica perto do Shift direito"],["R$ 25,00","$ = Shift + 4"]]).map(([a,d])=>({alvo:a,dica:d})))}
 
 // chuva
 const PAL=["casa","bola","mouse","tela","pasta","sala","dado","fogo","arquivo","janela","tecla","aula","salvar","dedo","mesa","copo","lápis","café","pão","você","senai","enter","linha","texto","festa","gato","sol","rua","livro","porta"];
@@ -324,7 +325,7 @@ function ditado(){const j=JOGOS[9];const ok='speechSynthesis' in window;const li
  casca(j,'Clique em <b>Ouvir</b>, escute a palavra e escreva. Aperte <b>Enter</b> para conferir. Use fone ou deixe o som do computador ligado.',
  `<div class="stats"><span class="stat">Palavra <em id="ni">1</em> de 10</span><span class="stat">Acertos <em id="ac">0</em></span></div>
  ${ok?'':'<p class="msg err">Este navegador não consegue falar. Use o Chrome ou o Edge, ou peça para o instrutor ditar.</p>'}
- <div class="row"><button class="btn-p" id="ouve">🔊 Ouvir</button><button id="rev">Mostrar a palavra</button></div><input class="entrada" id="in" style="margin-top:14px" autocomplete="off" spellcheck="false"><p class="msg" id="msg"></p>`);
+ <div class="row"><button class="btn-p" id="ouve">${IC('som')} Ouvir</button><button id="rev">Mostrar a palavra</button></div><input class="entrada" id="in" style="margin-top:14px" autocomplete="off" spellcheck="false"><p class="msg" id="msg"></p>`);
  const inp=$('#in');const fala=()=>{if(!ok||i>=lista.length)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lista[i]);u.lang='pt-BR';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('pt'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
  const prox=()=>{if(i>=lista.length){$('#msg').className='msg ok';$('#msg').textContent=`Fim! Você acertou ${ac} de 10.`;inp.disabled=true;if(ac>(parseInt(rec.get('ditado'))||0))rec.set('ditado',ac+' de 10');vitoria('ditado',estrelasDe(ac,9,6),`Você acertou ${ac} de 10 palavras.`);return}$('#ni').textContent=i+1;inp.value='';inp.focus()};
  inp.addEventListener('keydown',e=>{if(e.key!=='Enter'||i>=lista.length)return;const certo=N(inp.value.trim().toLowerCase())===N(lista[i]);if(certo){ac++;acerto(inp);$('#ac').textContent=ac;$('#msg').className='msg ok';$('#msg').textContent='Certo: '+lista[i]}else{erro(inp);$('#msg').className='msg err';$('#msg').textContent='Era: '+lista[i]}i++;prox();setTimeout(fala,900)});
@@ -342,5 +343,6 @@ hud();
 addEventListener('hashchange',rota);rota();
 }
 </script>
+<link rel="stylesheet" href="assets/oficina.css">
 </body>
 </html>
