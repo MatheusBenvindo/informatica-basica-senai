@@ -74,3 +74,5 @@ details.prof{border:1px solid var(--line);border-radius:6px}
 .cert::before{display:none}
 .res .ic{width:28px;height:28px}
 .res .ok{color:var(--ok)}.res .no2{color:var(--err)}
+.missao i{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600}
+.menu a{border-radius:6px;border-bottom-width:3px}
